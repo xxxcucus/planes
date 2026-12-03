@@ -1,4 +1,7 @@
 
+//describes the data that is available about a given plane position
+//This structure keeps the information about the position of the head of the planes
+
 class HeadData {
     // position of the head
     var headRow: Int
