@@ -226,4 +226,8 @@
     <string name="singleplayer_game_statistics">Statistici pentru Joc Simplu</string>
     <string name="send_own_planepositions">Trimit pozitiile avioanelor \n catre oponent</string>
     <string name="plane_positions_sent">Pozitiile avioanelor \n au fost trimise</string>
+    <string name="video_guessing_description">Ilustreaza cum poti sa distrugi avioanele adversarului</string>
+    <string name="video_positioning_description">Ilustreaza cum poti sa-ti asezi avioanele</string>
+    <string name="video_singleplayer_description">Arata cum se joaca contra computerului</string>
+    <string name="video_multiplayer_description">Arata jocul impotriva unui alt jucator uman</string>
 </resources>

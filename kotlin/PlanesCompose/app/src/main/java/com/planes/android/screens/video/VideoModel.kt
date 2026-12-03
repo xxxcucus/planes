@@ -1,7 +1,8 @@
 package com.planes.android.screens.video
 
 
-class VideoModel(videoName: String, videoDescription: String, youtubeLink: String) {
+class VideoModel(videoName: String, videoDescription: String,
+                 youtubeLink: String, youtubeLinkGerman: String) {
 
     private var m_VideoName: String = videoName
     //private var m_VideoId: Int = videoId
@@ -9,6 +10,7 @@ class VideoModel(videoName: String, videoDescription: String, youtubeLink: Strin
     //private var m_VideoDuration: String = videoDuration
     //private var m_CurrentPosition: Long = currentPosition
     private var m_YoutubeLink: String = youtubeLink
+    private var m_YouTubeLinkGerman: String = youtubeLinkGerman
 
     private var m_VideoDescription: String = videoDescription
 
@@ -22,5 +24,9 @@ class VideoModel(videoName: String, videoDescription: String, youtubeLink: Strin
 
     fun getYoutubeLink(): String {
         return m_YoutubeLink
+    }
+
+    fun getYoutubeLinkGerman(): String {
+        return m_YouTubeLinkGerman
     }
 }

@@ -1,5 +1,6 @@
 package com.planes.android.screens.video
 
+import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -11,14 +12,18 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.os.ConfigurationCompat
 import com.planes.android.utils.YouTubeUtils
+import java.util.Locale
 
 
 @Composable
@@ -28,9 +33,20 @@ fun VideoYouTubeButton(entry: VideoModel, modifier: Modifier) {
     val containerColor = MaterialTheme.colorScheme.surfaceVariant
     val borderColor = Color.Transparent
 
+    val configuration = LocalConfiguration.current
+
+    val isGerman = remember(configuration) {
+        isSystemLanguageGerman(context)
+    }
+
     Card(
         modifier.combinedClickable(
-            onClick = { YouTubeUtils.playLinkInYoutube(entry.getYoutubeLink(), context)}
+            onClick = {
+                if (isGerman)
+                    YouTubeUtils.playLinkInYoutube(entry.getYoutubeLinkGerman(), context)
+                else
+                    YouTubeUtils.playLinkInYoutube(entry.getYoutubeLink(), context)
+            }
         ).wrapContentHeight(),
         shape = RectangleShape,
         border = BorderStroke(2.dp, borderColor),
@@ -56,3 +72,8 @@ fun VideoYouTubeButton(entry: VideoModel, modifier: Modifier) {
     }
 }
 
+fun isSystemLanguageGerman(context: Context): Boolean {
+    val locales = ConfigurationCompat.getLocales(context.resources.configuration)
+    val primaryLocale = locales.get(0) ?: Locale.getDefault()
+    return primaryLocale.language.equals(Locale.GERMAN.language, ignoreCase = true)
+}

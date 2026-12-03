@@ -202,7 +202,7 @@ class ComputerLogic(//gets the number of rows
         //computes the point on the m_choices table
         //which has the highest value
         var maxidx = 0
-        maxPos.clear()
+
         for (i in 1 until m_maxChoiceNo) {
             if (choicesArray[i] == choicesArray[maxidx]) maxPos.add(i)
             if (choicesArray[i] > choicesArray[maxidx]) {

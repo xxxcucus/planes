@@ -242,6 +242,11 @@
     <string name="send_own_planepositions">Sending own plane  \n positions to opponent</string>
     <string name="plane_positions_sent">"Planes positions\n sent to opponent"</string>
 
+    <string name="video_guessing_description">"Explains how to guess the enemy plane positions"</string>"
+    <string name="video_positioning_description">"Explains how to position your planes"</string>
+    <string name="video_singleplayer_description">"Shows how to play the single player game"</string>
+    <string name="video_multiplayer_description">"Shows how to play the multi player game"</string>
+
     <!-- The class name to the ScrollingChildBehavior required for AppBarLayout -->
     <string name="appbar_scrolling_view_behavior" translatable="false">
         com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
