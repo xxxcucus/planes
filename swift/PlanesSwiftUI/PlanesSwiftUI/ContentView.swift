@@ -3,8 +3,14 @@ import Playgrounds
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, world!")
-            .padding()
+        NavigationStack {
+            VStack {
+                NavigationLink("string.singleplayergame",destination: GameView())
+                NavigationLink("string.info",destination: InfoView())
+                NavigationLink("string.tutorials", destination: TutorialsView())
+                NavigationLink("string.options", destination: SettingsView())
+            }.padding()
+        }
     }
 }
 
@@ -12,6 +18,3 @@ struct ContentView: View {
     ContentView()
 }
 
-#Playground {
-    _ = 1 + 2
-}

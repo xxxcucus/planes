@@ -270,27 +270,28 @@ class ComputerLogic {
         extendedListGuesses.append(gp)
 
         //updates the info in the array of choices
-        updateChoiceMap(gp)
+        updateChoiceMap(gp: gp)
 
         //updates the head data
-        updateHeadData(gp)
+        updateHeadData(gp: gp)
 
-        /*
+        
         //checks all head data to see if any plane positions were confirmed
-        val it = m_headDataList.iterator()
-        while (it.hasNext()) {
+        for idx in headDataList.indices.reversed() {
             //if we decided upon an orientation
             //update the choice map
             //and delete the head data structure
             //append to the list of found planes
-            val hd = it.next()
-            if (hd.m_correctOrient != -1) {
-                val pl = Plane(hd.m_headRow, hd.m_headCol, Orientation.entries[hd.m_correctOrient])
-                updateChoiceMapPlaneData(pl)
-                m_guessedPlaneList.add(pl)
-                it.remove()
+        
+            let hd = headDataList[idx]
+            
+            if (hd.correctOrient != -1) {
+                let pl = Plane(row: hd.headRow, col: hd.headCol, orient: Orientation.allCases[hd.correctOrient])
+                updateChoiceMapPlaneData(pl: pl)
+                guessedPlaneList.append(pl)
+                headDataList.remove(at: idx)
             }
-        } */
+        }
     }
     
     //update the map of choices
@@ -301,13 +302,76 @@ class ComputerLogic {
             let idx = mapPlaneToIndex(pl: plane)
             choicesArray[idx] = -2
         }
-        if (gp.type == GuessType.dead)
-            updateChoiceMapDeadInfo(gp.row(), gp.col())
-        if (gp.type == GuessType.hit)
-            updateChoiceMapHitInfo(gp.row(), gp.col())
-        if (gp.type == GuessType.miss)
-            updateChoiceMapMissInfo(gp.row(), gp.col())
+        if gp.type == GuessType.dead {
+            updateChoiceMapDeadInfo(row: gp.row, col: gp.col)
+        }
+        if gp.type == GuessType.hit {
+            updateChoiceMapHitInfo(row: gp.row, col: gp.col)
+        }
+        if gp.type == GuessType.miss {
+            updateChoiceMapMissInfo(row: gp.row, col: gp.col)
+        }
     }
+    
+    //updates the choices with info about a dead guess
+    func updateChoiceMapDeadInfo(row: Int, col: Int) {
+        //do nothing as everything is done in the updateHeadData function
+        //the decision to chose a plane is made in the
+        //updateHeadData function
+        updateChoiceMapMissInfo(row: row, col: col)
+    }
+
+    //updates the choices with info about a hit guess
+    func updateChoiceMapHitInfo(row: Int, col: Int) {
+        //for all the plane positions that are valid and that contain the
+        //current position increment their score
+        pipi.reset()
+        while (pipi.hasNext()) {
+            //obtain index for position that includes Coordinate2D(row,col)
+            var pl = pipi.next()
+            let qp = Coordinate2D(x: row, y: col)
+            //add current position to the index to obtain a plane option
+            pl = pl.adding(qp: qp)
+
+            //if choice is not valid continue to the next position
+            if !pl.isPositionValid(row: rowNo, col: colNo) {
+                continue
+            }
+
+            //position is valid; check first that it has not
+            //being marked as invalid and that increase its score
+            let idx = mapPlaneToIndex(pl: pl)
+            if choicesArray[idx] >= 0 {
+                choicesArray[idx] = choicesArray[idx] + 1
+            }
+        }
+    }
+
+    //updates the choices with info about a miss guess
+    func updateChoiceMapMissInfo(row: Int, col: Int) {
+        //discard all plane positions that contain this point
+        pipi.reset()
+        while (pipi.hasNext()) {
+            //obtain index for position that includes Coordinate(row,col)
+            var pl = pipi.next()
+            let qp = Coordinate2D(x: row, y: col)
+            //add current position to the index to obtain a plane option
+            pl = pl.adding(qp: qp)
+
+            //if choice is not valid continue to the next position
+            if !pl.isPositionValid(row: rowNo, col: colNo) {
+                continue
+            }
+
+            //position is valid; because it includes a miss
+            //it must be taken out from the list of choice
+            let idx = mapPlaneToIndex(pl: pl)
+            if choicesArray[idx] >= 0 {
+                choicesArray[idx] = -1
+            }
+        }
+    }
+
     
     //updates the head data
     func updateHeadData(gp: GuessPoint) {
@@ -329,6 +393,25 @@ class ComputerLogic {
 
             //append the head data in the list of heads
             headDataList.append(hd)
+        }
+    }
+    
+    //updates the choices with the info about a found plane
+    func updateChoiceMapPlaneData(pl: Plane) {
+        //interprets a plane as a list of miss guesses
+        //updates the choice map with this list of guesses
+        //and appends the guesses to the list of guesses
+        let ppi = PlanePointIterator(pl: pl)
+
+        //not to treat the head of the plane
+        _ = ppi.next()
+        while (ppi.hasNext()) {
+            let qp = ppi.next()
+            let gp = GuessPoint(row: qp.x, col: qp.y, type: GuessType.miss)
+            updateChoiceMap(gp: gp)
+            if !extendedListGuesses.contains(gp) {
+                extendedListGuesses.append(gp)
+            }
         }
     }
 }
