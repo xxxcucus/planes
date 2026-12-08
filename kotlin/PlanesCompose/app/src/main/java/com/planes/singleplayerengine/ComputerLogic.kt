@@ -382,8 +382,8 @@ class ComputerLogic(//gets the number of rows
             val gp = GuessPoint(qp.x(), qp.y(), Type.Miss)
             updateChoiceMap(gp)
             val idx = m_extendedListGuesses.indexOf(gp)
-            if (idx >= 0) m_extendedListGuesses.removeAt(idx)
-            m_extendedListGuesses.add(gp)
+            if (idx < 0)
+                m_extendedListGuesses.add(gp)
         }
     }
 }
