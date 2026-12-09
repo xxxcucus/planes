@@ -64,10 +64,8 @@ fun HelpPopupBox(modifier: Modifier,
         showVideoButton = false
     } else if (currentScreenState.value == PlanesScreens.Tutorials.name) {
         title = stringResource(R.string.videos)
-        description = """
-                ${stringResource(R.string.helptext_videos1)}
-                ${stringResource(R.string.helptext_videos3)}
-                """.trimIndent()
+        description = stringResource(R.string.helptext_videos1)
+                //${stringResource(R.string.helptext_videos3)}
         showVideoButton = false
     } else if (currentScreenState.value == PlanesScreens.Chat.name) {
         title = stringResource(R.string.chat)
