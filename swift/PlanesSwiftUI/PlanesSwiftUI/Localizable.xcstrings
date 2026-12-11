@@ -11,6 +11,136 @@
         }
       }
     },
+    "string.credits_graphics_button" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to Alex\\' Page"
+          }
+        }
+      }
+    },
+    "string.credits_graphics_content1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The logo of the game, the store graphics and the loader illustration were created by Alexandru Vintilescu. Other work from Alex can be seen at https://axa951.wixsite.com/portfolio"
+          }
+        }
+      }
+    },
+    "string.credits_graphics_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graphics"
+          }
+        }
+      }
+    },
+    "string.credits_othercontributions_1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other contributions to the project are from:"
+          }
+        }
+      }
+    },
+    "string.credits_othercontributions_2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mihai Birau, Stefan Luchian, Dan Ilies, Stefan Cucu, Christian von der Ehe, Pascal Seeger, Mario Eduardo Zarate Caceres."
+          }
+        }
+      }
+    },
+    "string.credits_othercontributions_3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contributions from GitHub are listed in the GitHub page of the project."
+          }
+        }
+      }
+    },
+    "string.credits_othercontributions_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other Contributions"
+          }
+        }
+      }
+    },
+    "string.credits_software_button" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to Project\\'s GitHub Page"
+          }
+        }
+      }
+    },
+    "string.credits_software_content" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This software was developed by Cristian Cucu and the complete source code can be found at www.github.com/xxxcucus/planes."
+          }
+        }
+      }
+    },
+    "string.credits_software_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Software"
+          }
+        }
+      }
+    },
+    "string.credits_website" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The website summarizing all the informations about the game and the project is https://xxxcucus.github.io/planes/."
+          }
+        }
+      }
+    },
+    "string.credits_website_button" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to Project\\'s Website"
+          }
+        }
+      }
+    },
+    "string.credits_website_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project Website"
+          }
+        }
+      }
+    },
     "string.game" : {
       "localizations" : {
         "en" : {
@@ -47,6 +177,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Single Player Game"
+          }
+        }
+      }
+    },
+    "string.software_version" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The current version of the software is"
+          }
+        }
+      }
+    },
+    "string.software_version_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
           }
         }
       }
