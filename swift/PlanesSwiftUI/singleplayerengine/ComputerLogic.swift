@@ -93,7 +93,7 @@ class ComputerLogic {
     
     //returns the plane choice with the highest score and true
     //or false if there are no more valid choices
-    func makeChoice(computerSkillLevel: Int) -> (Bool, Coordinate2D) {
+    func makeChoice(computerSkillLevel: Int) -> Coordinate2D? {
         //based on the 3 strategies of choice chooses 3 possible moves
 
         let test1 = makeChoiceFindHeadMode()
@@ -106,49 +106,49 @@ class ComputerLogic {
 
         
         //if there are no more choices to be tested return false
-        if !test1.0 {
-            return test1
+        if test1 == nil {
+            return nil
         }
 
         //generates a random number smaller than 10
         let idx = Int.random(in: 0..<10)
         
         //various random strategies for making a choice
-        if test2.0 && test3.0 {
+        if test2 != nil && test3 != nil {
             if (idx < thresholds[skill][0]) {
-                return (true, test1.1)
+                return test1
             }
             if idx < thresholds[skill][1] {
-                return (true, test2.1)
+                return test2
             } else {
-                return (true, test3.1)
+                return test3
             }
         }
-        if !test2.0 && test3.0 {
+        if test2 == nil && test3 != nil {
             if (idx < thresholds[skill][0]) {
-                return (true, test1.1)
+                return test1
             } else {
-                return (true, test3.1)
+                return test3
             }
         }
-        if test2.0 && !test3.0 {
+        if test2 != nil && test3 == nil {
             if (idx < thresholds[skill][0]) {
-                return (true, test1.1)
+                return test1
             } else {
-                return (true, test2.1)
+                return test2
             }
         }
         
-        if !test2.0 && !test3.0 {
-            return (true, test1.1)
+        if test2 == nil && test3 == nil {
+            return test1
         } else {
-            return (false, test1.1)
+            return nil
         }
          
     }
 
     //make choice in find head mode
-    func makeChoiceFindHeadMode() -> (Bool, Coordinate2D) {
+    func makeChoiceFindHeadMode() -> Coordinate2D? {
         var maxPos: [Int] = []
 
         //computes the point on the m_choices table
@@ -156,7 +156,8 @@ class ComputerLogic {
         var maxidx = 0
         
         for i in 1..<maxChoiceNo {
-            if choicesArray[i] == choicesArray[maxidx] { maxPos.append(i)
+            if choicesArray[i] == choicesArray[maxidx] {
+                maxPos.append(i)
             }
             if choicesArray[i] > choicesArray[maxidx] {
                 maxidx = i
@@ -167,25 +168,25 @@ class ComputerLogic {
 
         //if all the choices are impossible returns false
         if choicesArray[maxidx] == -1 {
-            return (false, Coordinate2D(x: 0, y: 0))
+            return nil
         }
 
         //chooses randomly a point with the maximum probability
         let idx = Int.random(in: 0..<maxPos.count)
 
         //converts the choice into a plane's head position
-        return (true, mapIndexToQPoint(idx: maxPos[idx]))
+        return mapIndexToQPoint(idx: maxPos[idx])
     }
 
     //make choice in find plane position mode
-    func makeChoiceFindPositionMode() -> (Bool, Coordinate2D) {
+    func makeChoiceFindPositionMode() -> Coordinate2D? {
         //chose randomly a head data from the list
         //and choose randomly an orientation which is not discarded
         //select a point which was not selected from this orientation
 
         //if there are no head data structures return false
         if (headDataList.isEmpty) {
-            return (false, Coordinate2D(x: 0, y: 0))
+            return nil
         }
 
         //chooses a random plane head from the list of heads
@@ -210,17 +211,17 @@ class ComputerLogic {
         //if there is no not discarded position with more than zero points not tested
         //return false
         if good_orientation == -1 {
-            return (false, Coordinate2D(x: 0, y: 0))
+            return nil
         }
 
         //choose randomly a point from the points not tested in the chosen orientation
         idx = Int.random(in: 0..<hd.options[good_orientation].pointsNotTested.count)
         
-        return (true, hd.options[good_orientation].pointsNotTested[idx])
+        return hd.options[good_orientation].pointsNotTested[idx]
     }
 
     //make a random choice
-    func makeChoiceRandomMode() -> (Bool, Coordinate2D) {
+    func makeChoiceRandomMode() -> Coordinate2D? {
         //find a random point which has zero score in the choice map
         let idx = Int.random(in: 0..<maxChoiceNo)
         
@@ -231,14 +232,14 @@ class ComputerLogic {
         //choose this point
         while (count != idx) {
             if choicesArray[count] == 0 {
-                return (true, idx: mapIndexToQPoint(idx: count))
+                return mapIndexToQPoint(idx: count)
             }
             //if the point does not correspond to a zero choice
             //move to the next point
             count = (count + 1) % maxChoiceNo
         }
         //loop until all the points in the m_choices table have been tested
-        return (false, Coordinate2D(x: 0, y: 0))
+        return nil
     }
     
     //computes the position in the m_choices array of a given plane

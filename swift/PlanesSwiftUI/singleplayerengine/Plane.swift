@@ -45,13 +45,14 @@ struct Plane : Equatable {
     
     //translation with given offset in a grid with row and col rows and columns
     //if the future head position is not valid do not translate
-    mutating func translateWhenHeadPosValid(offsetX: Int, offsetY: Int, row: Int, col: Int) {
+    mutating func translateWhenHeadPosValid(offsetX: Int, offsetY: Int, row: Int, col: Int) -> Bool {
         guard (0..<row).contains(self.row + offsetX),
               (0..<col).contains(self.col + offsetY) else {
-            return
+            return false
         }
         self.row += offsetX
         self.col += offsetY
+        return true
     }
     
     //other utility functions

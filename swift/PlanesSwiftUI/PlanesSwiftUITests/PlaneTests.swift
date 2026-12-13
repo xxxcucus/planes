@@ -32,7 +32,7 @@ import Testing
     let cols = 10
     var pl = Plane(row: rows / 2, col: 0, orient: Orientation.northSouth)
     
-    pl.translateWhenHeadPosValid(offsetX: -1, offsetY: -1, row: rows, col: cols)
+    _ = pl.translateWhenHeadPosValid(offsetX: -1, offsetY: -1, row: rows, col: cols)
     #expect(pl.head.x == rows / 2)
     #expect(pl.head.y == 0)
 }
