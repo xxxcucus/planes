@@ -12,8 +12,8 @@ open class PlaneGrid(//gets the size of the grid
     private var rowNo: Int,
     private var colNo: Int,
         //number of planes
-    var planeNo: Int, //returns whether the grid belongs to a computer or not
-        //whether the grid belongs to computer or to player
+    var planeNo: Int,
+    //returns whether the grid belongs to a computer or not
     var isComputer: Boolean) {
 
 
@@ -26,13 +26,11 @@ open class PlaneGrid(//gets the size of the grid
     //whether planes overlap. is computed every time the plane points are computed again.
     private var m_PlanesOverlap = false
 
-    private var m_PlaneNo = 0
-
     //whether a plane is outside of the grid
     var isPlaneOutsideGrid = false
 
     ///for QML
-    private var m_listPlanePointsAnnotations: Vector<Int>
+    private var m_listPlanePointsAnnotations: Vector<Int> = Vector()
 
     //the following annotations should exist
     //00000001 - belonging to plane 1
@@ -41,13 +39,10 @@ open class PlaneGrid(//gets the size of the grid
     //00001000 - head of plane 2
     //00010000 - belonging to plane 3
     //00100000 - head of plane 3
-    var guesses: Vector<GuessPoint>
+    var guesses: Vector<GuessPoint> = Vector()
 
     //constructor
     init {
-        m_PlaneNo = planeNo
-        m_listPlanePointsAnnotations = Vector()
-        guesses = Vector()
         initGrid()
     }
 
@@ -282,7 +277,7 @@ open class PlaneGrid(//gets the size of the grid
                        plane2_x: Int, plane2_y: Int, plane2_orient: Orientation,
                        plane3_x: Int, plane3_y: Int, plane3_orient: Orientation
     ): Boolean {
-        if (m_PlaneNo != 3)
+        if (planeNo != 3)
             return false
 
         val pl1 = Plane(plane1_x, plane1_y, plane1_orient)

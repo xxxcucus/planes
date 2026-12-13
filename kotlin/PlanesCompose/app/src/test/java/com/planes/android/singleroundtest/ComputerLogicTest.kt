@@ -16,16 +16,10 @@ class ComputerLogicTest {
         Truth.assertThat(cl.mapPlaneToIndex(cl.mapIndexToPlane(50))).isEqualTo(50)
     }
 
+
     @Test
     fun ComputerLogic_UpdateChoiceMapMissInfo() {
-
-        //find a plane that passes through (5, 5)
-        val grid = PlaneGrid(10, 10, 3, false)
         val pl = Plane(4, 5, Orientation.EastWest)
-        grid.savePlane(pl)
-        grid.computePlanePointsList()
-        Truth.assertThat(grid.isPointOnPlane(5, 5).first).isTrue()
-
         val cl = ComputerLogic(10, 10, 3)
         cl.updateChoiceMapMissInfo(5, 5)
         val index = cl.mapPlaneToIndex(pl)
@@ -34,13 +28,7 @@ class ComputerLogicTest {
 
     @Test
     fun ComputerLogic_UpdateChoiceMapHitInfo() {
-        //find a plane that passes through (5, 5)
-        val grid = PlaneGrid(10, 10, 3, false)
         val pl = Plane(4, 5, Orientation.EastWest)
-        grid.savePlane(pl)
-        grid.computePlanePointsList()
-        Truth.assertThat(grid.isPointOnPlane(5, 5).first).isTrue()
-
         val cl = ComputerLogic(10, 10, 3)
         val index = cl.mapPlaneToIndex(pl)
         cl.choicesArray[index] = 1

@@ -105,6 +105,7 @@ class ComputerLogic(//gets the number of rows
 
     //returns the plane choice with the highest score and true
     //or false if there are no more valid choices
+    //TODO: to change return value to Coordinate?
     fun makeChoice(computerSkillLevel: Int): Pair<Boolean, Coordinate2D> {
         //based on the 3 strategies of choice chooses 3 possible moves
 

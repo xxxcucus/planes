@@ -6,6 +6,19 @@ import org.junit.Test
 import java.util.*
 
 class PlaneGridTest {
+
+    @Test
+    fun PlaneGridTest_IsPointOnPlane() {
+
+        //find a plane that passes through (5, 5)
+        val grid = PlaneGrid(10, 10, 3, false)
+        val pl = Plane(4, 5, Orientation.EastWest)
+        grid.savePlane(pl)
+        grid.computePlanePointsList()
+        Truth.assertThat(grid.isPointOnPlane(5, 5).first).isTrue()
+    }
+
+
     @Test
     fun PlaneGridTest_SaveSearchPlane() {
         val rows = 10
