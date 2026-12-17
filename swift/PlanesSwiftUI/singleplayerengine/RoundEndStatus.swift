@@ -1,7 +1,7 @@
 
 enum RoundEndStatus: Int {
-    case PlayerWins = 0
-    case ComputerWins = 1
-    case Draw = 2
-    case Cancelled = 3
+    case playerWins = 0
+    case computerWins = 1
+    case draw = 2
+    case cancelled = 3
 }

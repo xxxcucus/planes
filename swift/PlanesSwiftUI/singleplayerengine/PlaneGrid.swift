@@ -212,9 +212,7 @@ class PlaneGrid {
             }
         }
 
-
         for _ in 0..<planeNo {
-            
             //TODO: removePlane and savePlane are side effects - will this work ?
             possiblePositions.removeAll { plane in
                 if !isPlanePosValid(plane: plane) || !savePlane(plane: plane) {
