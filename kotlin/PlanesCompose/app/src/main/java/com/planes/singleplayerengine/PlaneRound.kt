@@ -106,7 +106,8 @@ open class PlaneRound @AssistedInject constructor(
      */
     override fun playerGuess(gp: GuessPoint): PlayerGuessReaction {
         val pgr = PlayerGuessReaction()
-        if (m_State !== GameStages.Game) return pgr
+        if (m_State !== GameStages.Game)
+            return pgr
         if (m_isComputerFirst) {
             updateGameStatsAndReactionComputer(pgr)
             updateGameStatsAndGuessListPlayer(gp)
@@ -331,7 +332,7 @@ open class PlaneRound @AssistedInject constructor(
     }
 
     override fun doneClicked() {
-        return doneEditing()
+        doneEditing()
     }
 
     fun doneEditing() {
@@ -373,9 +374,9 @@ open class PlaneRound @AssistedInject constructor(
 	i - plane but not head
     */
     override fun getPlaneSquareType(row: Int, col: Int, isComputer: Boolean): Int {
-        val isOnPlane: Pair<Boolean, Int>
+        //val isOnPlane: Pair<Boolean, Int>
         if (isComputer) {
-            isOnPlane = m_ComputerGrid.isPointOnPlane(row, col)
+            val isOnPlane = m_ComputerGrid.isPointOnPlane(row, col)
             if (!isOnPlane.first) return 0
             val annotation = m_ComputerGrid.getPlanePointAnnotation(isOnPlane.second)
             val planesIdx = m_ComputerGrid.decodeAnnotation(annotation)
@@ -386,7 +387,7 @@ open class PlaneRound @AssistedInject constructor(
                 return if (planesIdx[0] < 0) -2 else planesIdx[0] + 1
             }
         } else {
-            isOnPlane = m_PlayerGrid.isPointOnPlane(row, col)
+            val isOnPlane = m_PlayerGrid.isPointOnPlane(row, col)
             if (!isOnPlane.first) return 0
             val annotation = m_PlayerGrid.getPlanePointAnnotation(isOnPlane.second)
             val planesIdx = m_PlayerGrid.decodeAnnotation(annotation)
