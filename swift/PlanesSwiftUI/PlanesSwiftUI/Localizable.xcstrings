@@ -2,6 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "string.about" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -16,7 +17,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go to Alex\\' Page"
+            "value" : "Go to Alex' Page"
           }
         }
       }
@@ -86,7 +87,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go to Project\\'s GitHub Page"
+            "value" : "Go to Project's GitHub Page"
           }
         }
       }
@@ -126,7 +127,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go to Project\\'s Website"
+            "value" : "Go to Project's Website"
           }
         }
       }
