@@ -152,12 +152,32 @@
         }
       }
     },
+    "string.guessingplanestutorial" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guessing of Planes Tutorial"
+          }
+        }
+      }
+    },
     "string.info" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Info"
+          }
+        }
+      }
+    },
+    "string.multiplayertutorial" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multi-Player Tutorial"
           }
         }
       }
@@ -172,12 +192,32 @@
         }
       }
     },
+    "string.positioningplanestutorial" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Positioning of Planes Tutorial"
+          }
+        }
+      }
+    },
     "string.singleplayergame" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Single Player Game"
+          }
+        }
+      }
+    },
+    "string.singleplayertutorial" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Single-Player Tutorial"
           }
         }
       }
@@ -212,7 +252,48 @@
         }
       }
     },
+    "string.video_guessing_description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explains how to guess the enemy plane positions"
+          }
+        }
+      }
+    },
+    "string.video_multiplayer_description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows how to play the multi player game"
+          }
+        }
+      }
+    },
+    "string.video_positioning_description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explains how to position your planes"
+          }
+        }
+      }
+    },
+    "string.video_singleplayer_description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows how to play the single player game"
+          }
+        }
+      }
+    },
     "string.videos" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

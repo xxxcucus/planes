@@ -1,4 +1,7 @@
-struct AboutEntryModel {
+import Foundation
+
+struct AboutEntryModel : Identifiable {
+    let id = UUID()
     let title: String
     let text: String
     let hasButton: Bool
