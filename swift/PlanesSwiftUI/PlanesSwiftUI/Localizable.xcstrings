@@ -12,6 +12,16 @@
         }
       }
     },
+    "string.computer_skill" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer Skill"
+          }
+        }
+      }
+    },
     "string.credits_graphics_button" : {
       "localizations" : {
         "en" : {
@@ -182,6 +192,26 @@
         }
       }
     },
+    "string.option_no" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No"
+          }
+        }
+      }
+    },
+    "string.option_yes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes"
+          }
+        }
+      }
+    },
     "string.options" : {
       "localizations" : {
         "en" : {
@@ -202,6 +232,16 @@
         }
       }
     },
+    "string.show_plane_after_kill" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Plane After Kill"
+          }
+        }
+      }
+    },
     "string.singleplayergame" : {
       "localizations" : {
         "en" : {
@@ -218,6 +258,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Single-Player Tutorial"
+          }
+        }
+      }
+    },
+    "string.skill_beginner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginner"
+          }
+        }
+      }
+    },
+    "string.skill_expert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expert"
+          }
+        }
+      }
+    },
+    "string.skill_intermediate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intermediate"
           }
         }
       }
