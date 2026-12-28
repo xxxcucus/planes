@@ -186,7 +186,8 @@ fun LoginScreen(modifier: Modifier, currentTitleState: MutableState<String>,
                 Text(text = stringResource(R.string.submit))
             }
 
-            if (!validationTest.trim().isEmpty()) {
+            if ((!loginViewModel.getUserName().isEmpty() || !loginViewModel.getPassword().isEmpty())
+                && !validationTest.trim().isEmpty()) {
                 Text(color = Color.Red,
                     text = validationTest)
             }

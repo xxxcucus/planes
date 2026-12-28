@@ -106,7 +106,8 @@ fun RegisterScreen(modifier: Modifier, currentTitleState: MutableState<String>,
             Text(text = stringResource(R.string.submit))
         }
 
-        if (!validationTest.trim().isEmpty()) {
+        if ((!registerViewModel.getUserName().isEmpty() || !registerViewModel.getPassword().isEmpty())
+            && !validationTest.trim().isEmpty()) {
             Text(color = Color.Red,
                 text = validationTest)
         }
