@@ -30,6 +30,12 @@ struct TutorialsView: View {
             // Centers the ScrollView horizontally
             .frame(maxWidth: .infinity)
         }
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text("string.tutorials")
+                    .font(.system(size: 28, weight: .bold))
+            }
+        }
     }
     
 }

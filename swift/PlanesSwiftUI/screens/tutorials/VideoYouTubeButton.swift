@@ -24,7 +24,9 @@ struct VideoYouTubeButton: View {
                     // Fills the column width and uses the passed-in height
                     .frame(maxWidth: .infinity)
                     .frame(height: height)
-                    .background(Color(UIColor.secondarySystemBackground))
+                    .background(Color(uiColor: .secondarySystemBackground),
+                        in: RoundedRectangle(cornerRadius: 12))
+                    .contentShape(RoundedRectangle(cornerRadius: 12))
             }
             .buttonStyle(.plain)
     }

@@ -4,7 +4,7 @@ import SwiftUI
 struct SettingsView: View {
     
     // Assumes your ViewModel conforms to ObservableObject (or uses @Observable)
-    @StateObject var optionsViewModel: PreferencesViewModel = PreferencesViewModel()
+    @ObservedObject var optionsViewModel: PreferencesViewModel
     //var planeRound: PlaneRound
     
     var body: some View {
@@ -86,11 +86,13 @@ struct SettingsView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.leading, 15)
             }
+        }.toolbar {
+            ToolbarItem(placement: .principal) {
+                Text("string.options")
+                    .font(.system(size: 28, weight: .bold))
+            }
         }
     }
         
 }
 
-#Preview {
-    SettingsView()
-}

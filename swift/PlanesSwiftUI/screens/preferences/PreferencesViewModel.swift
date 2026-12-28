@@ -1,7 +1,8 @@
 import Foundation
 import Combine
+import SwiftUI
 
 class PreferencesViewModel: ObservableObject {
-    @Published var computerSkill: SkillLevel = SkillLevel.easy
-    @Published var showPlaneAfterKill: Bool = true
+    @AppStorage("computerSkill") var computerSkill: SkillLevel = SkillLevel.easy
+    @AppStorage("showPlaneAfterKill") var showPlaneAfterKill: Bool = true
 }
