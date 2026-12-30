@@ -26,7 +26,6 @@ class PlaneRound {
     private var state = GameStages.gameNotStarted
     private var roundEndState = RoundEndStatus.cancelled
 
-
     var roundOptions: PlaneRoundOptions = PlaneRoundOptions()
 
     private var guessResult = GuessType.miss

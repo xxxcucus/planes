@@ -4,6 +4,12 @@
     "" : {
 
     },
+    "Computer Skill Level: %@" : {
+
+    },
+    "Show plane after kill: %@" : {
+
+    },
     "string.about" : {
       "localizations" : {
         "en" : {
@@ -155,6 +161,7 @@
       }
     },
     "string.game" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

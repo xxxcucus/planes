@@ -3,9 +3,7 @@ import SwiftUI
 
 struct SettingsView: View {
     
-    // Assumes your ViewModel conforms to ObservableObject (or uses @Observable)
-    @ObservedObject var optionsViewModel: PreferencesViewModel
-    //var planeRound: PlaneRound
+    @EnvironmentObject var optionsViewModel: PreferencesViewModel
     
     var body: some View {
        
