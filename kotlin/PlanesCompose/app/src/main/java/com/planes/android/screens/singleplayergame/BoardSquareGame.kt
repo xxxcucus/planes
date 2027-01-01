@@ -17,7 +17,7 @@ fun BoardSquareGame(
 
     val guess = planesGridViewModel.getGuessAtPosition(col, row)
 
-   if (!pointOnPlane.first)
+   if (!pointOnPlane.first) {
        GridSquareGame(
            isComputer = planesGridViewModel.isComputer(),
            annotation = 0,
@@ -27,25 +27,38 @@ fun BoardSquareGame(
            index = index,
            onClick = onClick
        )
-    else {
+   } else {
        val annotation = planesGridViewModel.getAnnotation(pointOnPlane.second)
-       val planesIdx = planesGridViewModel.decodeAnnotation(annotation)
 
-       if (planesIdx.size == 1) {
-           GridSquareGame(
-               isComputer = planesGridViewModel.isComputer(),
-               annotation = if (planesIdx[0] < 0) -2 else planesIdx[0] + 1,
-               guess = guess,
-               widthDp = squareSizeDp,
-               backgroundColor = MaterialTheme.colorScheme.background,
-               index = index,
-               onClick = onClick
-           )
-           //Log.d("Planes", "plane ${planesIdx[0]}")
+       if (annotation != null) {
+           val planesIdx = planesGridViewModel.decodeAnnotation(annotation)
+
+           if (planesIdx.size == 1) {
+               GridSquareGame(
+                   isComputer = planesGridViewModel.isComputer(),
+                   annotation = if (planesIdx[0] < 0) -2 else planesIdx[0] + 1,
+                   guess = guess,
+                   widthDp = squareSizeDp,
+                   backgroundColor = MaterialTheme.colorScheme.background,
+                   index = index,
+                   onClick = onClick
+               )
+               //Log.d("Planes", "plane ${planesIdx[0]}")
+           } else {
+               GridSquareGame(
+                   isComputer = planesGridViewModel.isComputer(),
+                   annotation = -1,
+                   guess = guess,
+                   widthDp = squareSizeDp,
+                   backgroundColor = MaterialTheme.colorScheme.background,
+                   index = index,
+                   onClick = onClick
+               )
+           }
        } else {
            GridSquareGame(
                isComputer = planesGridViewModel.isComputer(),
-               annotation = -1,
+               annotation = 0,
                guess = guess,
                widthDp = squareSizeDp,
                backgroundColor = MaterialTheme.colorScheme.background,

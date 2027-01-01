@@ -16,28 +16,38 @@ fun BoardSquareGameNotStarted(
 
     val guess = planesGridViewModel.getGuessAtPosition(col, row)
 
-    if (!pointOnPlane.first)
+    if (!pointOnPlane.first) {
         GridSquareGameNotStarted(
             annotation = 0,
             guess = guess,
             widthDp = squareSizeDp,
             backgroundColor = MaterialTheme.colorScheme.background
         )
-    else {
+    } else {
         val annotation = planesGridViewModel.getAnnotation(pointOnPlane.second)
-        val planesIdx = planesGridViewModel.decodeAnnotation(annotation)
 
-        if (planesIdx.size == 1) {
-            GridSquareGameNotStarted(
-                annotation = if (planesIdx[0] < 0) -2 else planesIdx[0] + 1,
-                guess = guess,
-                widthDp = squareSizeDp,
-                backgroundColor = MaterialTheme.colorScheme.background
-            )
-            //Log.d("Planes", "plane ${planesIdx[0]}")
+        if (annotation != null) {
+            val planesIdx = planesGridViewModel.decodeAnnotation(annotation)
+
+            if (planesIdx.size == 1) {
+                GridSquareGameNotStarted(
+                    annotation = if (planesIdx[0] < 0) -2 else planesIdx[0] + 1,
+                    guess = guess,
+                    widthDp = squareSizeDp,
+                    backgroundColor = MaterialTheme.colorScheme.background
+                )
+                //Log.d("Planes", "plane ${planesIdx[0]}")
+            } else {
+                GridSquareGameNotStarted(
+                    annotation = -1,
+                    guess = guess,
+                    widthDp = squareSizeDp,
+                    backgroundColor = MaterialTheme.colorScheme.background
+                )
+            }
         } else {
             GridSquareGameNotStarted(
-                annotation = -1,
+                annotation = 0,
                 guess = guess,
                 widthDp = squareSizeDp,
                 backgroundColor = MaterialTheme.colorScheme.background

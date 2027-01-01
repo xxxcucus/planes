@@ -7,14 +7,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.core.util.Pair
 import androidx.lifecycle.ViewModel
 import com.planes.singleplayerengine.Coordinate2D
-import com.planes.singleplayerengine.GameStages
 import com.planes.singleplayerengine.GuessPoint
 import com.planes.singleplayerengine.Orientation
 import com.planes.singleplayerengine.Plane
 import com.planes.singleplayerengine.Plane.PlaneStatic.generateRandomNumber
 import com.planes.singleplayerengine.PlanePointIterator
 import com.planes.singleplayerengine.SinglePlayerRoundInterface
-import com.planes.singleplayerengine.Type
 import java.util.Vector
 
 
@@ -60,14 +58,6 @@ open class PlaneGridViewModel(planeRound: SinglePlayerRoundInterface,
         return m_guesses.size
     }
 
-    fun isGuessAtPosition(row: Int, col: Int) : Boolean {
-        val guessList = m_guesses.toList()
-        val filteredList = guessList.filter {
-            it.row == row && it.col == col
-        }
-        return filteredList.isNotEmpty()
-    }
-
     fun getGuessAtPosition(row: Int, col: Int): GuessPoint? {
         val guessList = m_guesses.toList()
         val filteredList = guessList.filter {
@@ -98,10 +88,6 @@ open class PlaneGridViewModel(planeRound: SinglePlayerRoundInterface,
         return m_planeNo
     }
 
-    fun getGameStage(): GameStages {
-        return m_PlaneRound.getGameStage()
-    }
-
     open fun doneEditing() {
         m_PlaneRound.doneClicked()
     }
@@ -114,24 +100,30 @@ open class PlaneGridViewModel(planeRound: SinglePlayerRoundInterface,
         return m_isComputer
     }
 
-    fun getAnnotation(idx: Int): Int {
-        return m_listPlanePointsAnnotations[idx] //TODO: overflow
+    fun getAnnotation(idx: Int): Int? {
+
+        if (idx < 0 || idx >= m_listPlanePointsAnnotations.size)
+            return null
+
+        return m_listPlanePointsAnnotations[idx]
     }
 
     fun getSelectedPlane() : Int {
-        return m_SelectedPlane.value
+        return m_SelectedPlane.intValue
     }
 
     fun setSelectedPlane(row: Int, col: Int) {
         val pointOnPlane = isPointOnPlane(col, row)
         if (pointOnPlane.first) {
             val annotation = getAnnotation(pointOnPlane.second)
-            val planesIdx = decodeAnnotation(annotation)
-            if (!planesIdx.isEmpty()) {
-                if (planesIdx[0] >= 0)
-                    m_SelectedPlane.value = planesIdx[0]
-                else
-                    m_SelectedPlane.value = -planesIdx[0] - 1
+            if (annotation != null) {
+                val planesIdx = decodeAnnotation(annotation)
+                if (!planesIdx.isEmpty()) {
+                    if (planesIdx[0] >= 0)
+                        m_SelectedPlane.intValue = planesIdx[0]
+                    else
+                        m_SelectedPlane.intValue = -planesIdx[0] - 1
+                }
             }
         }
     }
@@ -188,15 +180,6 @@ open class PlaneGridViewModel(planeRound: SinglePlayerRoundInterface,
     //searches a plane in the list of planes
     fun searchPlane(pl: Plane): Int {
         return m_planeList.indexOf(pl)
-    }
-
-    //searches a plane for a given  plane head position
-    fun searchPlane(row: Int, col: Int): Int {
-        for (i in m_planeList.indices) {
-            val plane = m_planeList[i]
-            if (plane.row() == row && plane.col() == col) return i
-        }
-        return -1
     }
 
     //adds a plane to the list of planes
@@ -264,12 +247,6 @@ open class PlaneGridViewModel(planeRound: SinglePlayerRoundInterface,
         return returnValue
     }
 
-    //finds how good is a guess
-    fun getGuessResult(qp: Coordinate2D): Type {
-        if (isPointHead(qp.x(), qp.y())) return Type.Dead
-        return if (isPointOnPlane(qp.x(), qp.y()).first) Type.Hit else Type.Miss
-    }
-
     fun rotatePlane(idx: Int): Boolean {
         if (idx < 0 || idx >= m_planeList.size) return false
         val pl = m_planeList[idx]
@@ -322,13 +299,6 @@ open class PlaneGridViewModel(planeRound: SinglePlayerRoundInterface,
         if (qp.x() < 0 || qp.y() < 0) return false
         return !(qp.x() >= m_colNo || qp.y() >= m_rowNo)
     }
-
-    //retrieves additional information about a plane point
-    //the plane idx, whether it is a plane head or not
-    fun getPlanePointAnnotation(idx: Int): Int {
-        return m_listPlanePointsAnnotations[idx]
-    }
-
     //transforms the annotation in a list of plane ids
     fun decodeAnnotation(annotation: Int): Vector<Int> {
         val retVal = Vector<Int>()
@@ -336,8 +306,7 @@ open class PlaneGridViewModel(planeRound: SinglePlayerRoundInterface,
             //int mask = 0x3 << (2 * i);
             val mask1 = 0x1 shl 2 * i
             val mask2 = 0x2 shl 2 * i
-            /*if (mask & annotation)
-            retVal.push_back(i);*/if (mask1 and annotation > 0) retVal.add(i)
+            if (mask1 and annotation > 0) retVal.add(i)
             if (mask2 and annotation > 0) retVal.add(-i - 1)
         }
         return retVal
@@ -413,47 +382,10 @@ open class PlaneGridViewModel(planeRound: SinglePlayerRoundInterface,
             }
     }
 
-    fun initGridByUser(plane1_x: Int, plane1_y: Int, plane1_orient: Orientation,
-                       plane2_x: Int, plane2_y: Int, plane2_orient: Orientation,
-                       plane3_x: Int, plane3_y: Int, plane3_orient: Orientation
-    ): Boolean {
-        if (m_planeNo != 3)
-            return false
-
-        val pl1 = Plane(plane1_x, plane1_y, plane1_orient)
-        val pl2 = Plane(plane2_x, plane2_y, plane2_orient)
-        val pl3 = Plane(plane3_x, plane3_y, plane3_orient)
-
-        resetGrid()
-
-        if (!savePlane(pl1))
-            return false
-        if (!savePlane(pl2))
-            return false
-        if (!savePlane(pl3))
-            return false
-
-        return computePlanePointsList()
-    }
 
     //removes a given plane from the list of planes
     fun removePlane(pl: Plane) {
         m_planeList.remove(pl)
-    }
-
-    //removes a plane from the list of planes
-    fun removePlane(idx: Int): Pair<Boolean, Plane> {
-        if (idx < 0 || idx >= m_planeList.size) return Pair.create(false, Plane(0, 0, Orientation.NorthSouth))
-        val pl = m_planeList[idx].clone() as Plane
-        //remove the plane from the list of planes
-        m_planeList.removeAt(idx)
-        return Pair.create(true, pl)
-    }
-
-
-    //returns whether a point is head of a plane or not
-    private fun isPointHead(row: Int, col: Int): Boolean {
-        return searchPlane(row, col) != -1
     }
 
     //verifies if a plane position is valid within the grid
@@ -473,13 +405,6 @@ open class PlaneGridViewModel(planeRound: SinglePlayerRoundInterface,
         return annotation
     }
 
-    //gets the plane points of the plane with index pos except for the head
-    fun getPlanePoints(pos: Int): Pair<Boolean, Vector<Coordinate2D>> {
-        if (pos < 0 || pos >= m_planeList.size) return Pair.create(false, Vector())
-        val pl = m_planeList[pos]
-        return Pair.create(true, pl.planePoints())
-    }
-
     fun addGuess(gp: GuessPoint) {
         m_guesses.add(gp.clone() as GuessPoint)
     }
@@ -491,11 +416,4 @@ open class PlaneGridViewModel(planeRound: SinglePlayerRoundInterface,
 
         return Pair.create(true, m_planeList[pos])
     }
-
-    //for unit tests
-    /*fun setPlanePoints(list: Vector<Coordinate2D>) {
-        m_listPlanePoints = list
-    }*/
-
-
 }
