@@ -9,7 +9,7 @@ struct ContentView: View {
     init() {
         let planeRound = PlaneRound(rowNo: 10, colNo: 10, planeNo: 3)
         _optionsViewModel = StateObject(wrappedValue: PreferencesViewModel(planeRound: planeRound))
-        _playerGridViewModel = StateObject(wrappedValue: PlaneGridViewModel(planeRound: planeRound))
+        _playerGridViewModel = StateObject(wrappedValue: PlaneGridViewModel(planeRound: planeRound, isComputer: false))
     }
     
     var body: some View {
